@@ -1,0 +1,14 @@
+Assignment 0 — Multiple fork() calls:
+Shows how repeated fork() multiplies processes (2^N). You observe the process tree (PIDs/PPIDs) to understand parent/child relationships and why output becomes interleaved without coordination.
+
+Assignment 1 — Simple fork() + execl (ls):
+Creates one child and immediately replaces it with ls. Parent waits, then prints a message. Teaches that execl overwrites the child’s image and that waitpid prevents zombies and controls output order.
+
+Assignment 2 — Two children, two execs (ls, date):
+Spawns two children that run different programs. Using waitpid after each ensures deterministic order (first ls, then date), reinforcing clean process control with multiple execs.
+
+Assignment 3 — Exec with arguments (echo "..."):
+Demonstrates passing arguments via execl (each argument is a separate parameter, ending with NULL). Reinforces that a successful execl never returns to the child code.
+
+Assignment 4 — Exec with file + args (grep main test.txt):
+Runs grep with multiple arguments and checks its exit status (0=match, 1=no match, 2=error). Emphasizes practical argument handling and correct parent-side result interpretation.
